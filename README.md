@@ -1,36 +1,40 @@
 # CampusTask – Pengelola Tugas Mahasiswa
 
-CampusTask adalah aplikasi Android sederhana untuk membantu mahasiswa mengelola tugas perkuliahan, mencatat deadline, menentukan prioritas, dan memantau status pengerjaan tugas.
+CampusTask adalah aplikasi Android untuk membantu mahasiswa mengelola tugas perkuliahan, mencatat deadline, menentukan prioritas, dan memantau status pengerjaan tugas secara terstruktur.
+
+Aplikasi ini dikembangkan sebagai proyek UAS mata kuliah Mobile Programming menggunakan Kotlin dan Jetpack Compose.
 
 ## Fitur Utama
 
-- **Dashboard:** Menampilkan ringkasan tugas mahasiswa.
-- **Tambah Tugas:** Menambahkan tugas baru dengan judul, mata kuliah, deskripsi, deadline, prioritas, dan status.
+- **Dashboard:** Menampilkan ringkasan tugas mahasiswa berdasarkan status pengerjaan.
+- **Tambah Tugas:** Menambahkan tugas dengan judul, mata kuliah, deskripsi, deadline, prioritas, dan status.
 - **Daftar Tugas:** Melihat seluruh tugas yang tersimpan.
 - **Detail Tugas:** Melihat informasi lengkap tugas.
-- **Edit Tugas:** Mengubah informasi tugas yang sudah dibuat.
+- **Edit Tugas:** Mengubah informasi tugas.
 - **Hapus Tugas:** Menghapus tugas dengan dialog konfirmasi.
-- **Filter Status:** Memantau status tugas.
-- **Penyimpanan Lokal:** Data tugas disimpan menggunakan Room Database.
+- **Filter Status:** Menyaring tugas berdasarkan status TODO, IN_PROGRESS, dan DONE.
+- **Penyimpanan Lokal:** Menyimpan data tugas menggunakan Room Database.
 
 ## Teknologi yang Digunakan
 
 - Kotlin
 - Jetpack Compose
 - Material 3
-- Android Navigation
+- Navigation
 - ViewModel
 - StateFlow
+- Repository Pattern
 - Room Database
 - Kotlin Coroutines
 
 ## Arsitektur Aplikasi
 
-CampusTask menggunakan pemisahan komponen untuk mengelola data dan UI:
+CampusTask menggunakan pemisahan komponen untuk mengelola data dan antarmuka:
 
-- **UI:** Jetpack Compose untuk membangun antarmuka.
+- **UI:** Jetpack Compose untuk membangun antarmuka pengguna.
 - **ViewModel:** Mengelola state dan interaksi UI.
-- **Repository:** Menghubungkan ViewModel dengan DAO.
+- **Repository:** Menghubungkan ViewModel dengan sumber data.
+- **DAO:** Mengatur operasi database.
 - **Room Database:** Menyimpan data tugas secara lokal.
 
 ## Struktur Project
@@ -45,21 +49,45 @@ com.example.campustask
 ├── navigation
 │   └── AppNavigation.kt
 ├── ui
-│   └── screens
-│       ├── DashboardScreen.kt
-│       ├── TaskListScreen.kt
-│       ├── AddEditTaskScreen.kt
-│       └── TaskDetailScreen.kt
+│   ├── screens
+│   │   ├── DashboardScreen.kt
+│   │   ├── TaskListScreen.kt
+│   │   ├── AddEditTaskScreen.kt
+│   │   └── TaskDetailScreen.kt
+│   └── components
+│       └── TaskCard.kt
 └── viewmodel
     ├── TaskViewModel.kt
     ├── TaskViewModelFactory.kt
     └── TaskViewModelProvider.kt
 ```
 
-## Tujuan Pengembangan
+## Cara Menjalankan Aplikasi
 
-Aplikasi ini dikembangkan sebagai proyek UAS Mobile Programming untuk menerapkan pemrograman Android menggunakan Kotlin, Jetpack Compose, Navigation, ViewModel, dan penyimpanan data lokal.
+1. Clone repository ini:
+
+   ```bash
+   git clone https://github.com/Gufron2310/CampusTask.git
+   ```
+
+2. Buka project menggunakan Android Studio.
+3. Tunggu proses Gradle Sync selesai.
+4. Hubungkan perangkat Android atau jalankan emulator.
+5. Klik tombol Run untuk menjalankan aplikasi.
+
+## Identitas Pengembang
+
+- **Nama:** Muhammad Syahrul Iqbal Gufroni
+- **NIM:** 230605110150
+- **Program Studi:** Teknik Informatika
+- **Perguruan Tinggi:** UIN Maulana Malik Ibrahim Malang
+- **Jenis Proyek:** Individu
+- **Mata Kuliah:** Mobile Programming
+
+## Repository
+
+https://github.com/Gufron2310/CampusTask
 
 ## Pengembangan
 
-Aplikasi ini masih dalam tahap pengembangan dan dapat ditingkatkan dengan penambahan fitur serta penyempurnaan UI/UX.
+CampusTask dikembangkan sebagai Minimum Viable Product (MVP) untuk memenuhi kebutuhan dasar pengelolaan tugas mahasiswa. Pengembangan lanjutan dapat mencakup notifikasi pengingat deadline menggunakan WorkManager serta penyempurnaan UI/UX.
